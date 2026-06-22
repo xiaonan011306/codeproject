@@ -1,0 +1,5 @@
+### 文档上传（修正版）
+POST http://localhost:8080/api/document/upload
+
+--form file=@"C:\Users\hp\Desktop\UG_calendar_2025-26_e.pdf"
+--form userId=1

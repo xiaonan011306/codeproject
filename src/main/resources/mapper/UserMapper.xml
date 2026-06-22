@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 必须写接口的全类名 -->
+<mapper namespace="com.example.codeproject.mapper.UserMapper">
+
+    <!-- 查询所有用户，对应 listAll() 方法 -->
+    <select id="listAll" resultType="com.example.codeproject.entity.User">
+        select * from user
+    </select>
+
+    <!-- 根据ID查询单个用户，对应 getById() 方法 -->
+    <select id="getById" resultType="com.example.codeproject.entity.User">
+        select * from user where id = #{id}
+    </select>
+
+    <!-- 新增用户，对应 insert() 方法 -->
+    <insert id="insert">
+        insert into user (username, password, nickname, role, create_time)
+        values (#{username}, #{password}, #{nickname}, #{role}, #{createTime})
+    </insert>
+
+    <!-- 更新用户，对应 update() 方法 -->
+    <update id="update">
+        update user
+        set username = #{username},
+            password = #{password},
+            nickname = #{nickname},
+            role = #{role},
+            create_time = #{createTime}
+        where id = #{id}
+    </update>
+
+    <!-- 根据ID删除用户，对应 deleteById() 方法 -->
+    <delete id="deleteById">
+        delete from user where id = #{id}
+    </delete>
+
+</mapper>
